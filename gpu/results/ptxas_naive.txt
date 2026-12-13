@@ -1,0 +1,7 @@
+$ nvcc -O3 -arch=sm_75 -Xptxas -v -o naive naive.cu
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z10blur_naivePKhPhii' for 'sm_75'
+ptxas info    : Function properties for _Z10blur_naivePKhPhii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 56 registers, used 0 barriers, 376 bytes cmem[0]
+ptxas info    : Compile time = 225.920 ms

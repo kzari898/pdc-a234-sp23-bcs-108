@@ -1,0 +1,165 @@
+2026-12-14 00:37:31.425 | node 0 | UP on port 9000, peers [1, 2, 3, 4]
+2026-12-14 00:37:31.425 | node 1 | UP on port 9001, peers [0, 2, 3, 4]
+2026-12-14 00:37:31.430 | node 2 | UP on port 9002, peers [0, 1, 3, 4]
+2026-12-14 00:37:31.436 | node 3 | UP on port 9003, peers [0, 1, 2, 4]
+2026-12-14 00:37:31.450 | node 4 | UP on port 9004, peers [0, 1, 2, 3]
+2026-12-14 00:37:32.427 | node 0 | START ELECTION (startup)
+2026-12-14 00:37:32.427 | node 0 | SENT ELECTION -> node 1
+2026-12-14 00:37:32.429 | node 1 | START ELECTION (startup)
+2026-12-14 00:37:32.429 | node 1 | SENT ELECTION -> node 2
+2026-12-14 00:37:32.431 | node 2 | START ELECTION (startup)
+2026-12-14 00:37:32.431 | node 2 | SENT ELECTION -> node 3
+2026-12-14 00:37:32.433 | node 1 | RECV ELECTION from node 0
+2026-12-14 00:37:32.433 | node 1 | SENT OK -> node 0
+2026-12-14 00:37:32.433 | node 0 | RECV OK from node 1
+2026-12-14 00:37:32.433 | node 0 | SENT ELECTION -> node 2
+2026-12-14 00:37:32.437 | node 2 | RECV ELECTION from node 1
+2026-12-14 00:37:32.438 | node 3 | RECV ELECTION from node 2
+2026-12-14 00:37:32.438 | node 2 | RECV ELECTION from node 0
+2026-12-14 00:37:32.438 | node 3 | SENT OK -> node 2
+2026-12-14 00:37:32.438 | node 2 | SENT OK -> node 0
+2026-12-14 00:37:32.439 | node 3 | START ELECTION (startup)
+2026-12-14 00:37:32.439 | node 2 | RECV OK from node 3
+2026-12-14 00:37:32.439 | node 2 | SENT ELECTION -> node 4
+2026-12-14 00:37:32.440 | node 2 | SENT OK -> node 1
+2026-12-14 00:37:32.441 | node 0 | RECV OK from node 2
+2026-12-14 00:37:32.441 | node 4 | RECV ELECTION from node 2
+2026-12-14 00:37:32.441 | node 1 | RECV OK from node 2
+2026-12-14 00:37:32.441 | node 4 | SENT OK -> node 2
+2026-12-14 00:37:32.441 | node 1 | SENT ELECTION -> node 3
+2026-12-14 00:37:32.441 | node 4 | START ELECTION (ELECTION from node 2)
+2026-12-14 00:37:32.441 | node 4 | ELECTED: I am the new leader
+2026-12-14 00:37:32.441 | node 2 | RECV OK from node 4
+2026-12-14 00:37:32.442 | node 0 | SENT ELECTION -> node 3
+2026-12-14 00:37:32.442 | node 3 | SENT ELECTION -> node 4
+2026-12-14 00:37:32.442 | node 3 | RECV ELECTION from node 1
+2026-12-14 00:37:32.442 | node 3 | SENT OK -> node 1
+2026-12-14 00:37:32.444 | node 1 | RECV OK from node 3
+2026-12-14 00:37:32.445 | node 1 | SENT ELECTION -> node 4
+2026-12-14 00:37:32.446 | node 3 | RECV ELECTION from node 0
+2026-12-14 00:37:32.446 | node 0 | RECV COORDINATOR from node 4 (new leader = node 4)
+2026-12-14 00:37:32.446 | node 4 | SENT COORDINATOR -> node 0
+2026-12-14 00:37:32.448 | node 4 | RECV ELECTION from node 1
+2026-12-14 00:37:32.448 | node 4 | SENT OK -> node 1
+2026-12-14 00:37:32.448 | node 1 | RECV COORDINATOR from node 4 (new leader = node 4)
+2026-12-14 00:37:32.448 | node 3 | SENT OK -> node 0
+2026-12-14 00:37:32.448 | node 1 | RECV OK from node 4
+2026-12-14 00:37:32.449 | node 0 | RECV OK from node 3
+2026-12-14 00:37:32.449 | node 0 | SENT ELECTION -> node 4
+2026-12-14 00:37:32.450 | node 4 | SENT COORDINATOR -> node 1
+2026-12-14 00:37:32.464 | node 2 | RECV COORDINATOR from node 4 (new leader = node 4)
+2026-12-14 00:37:32.464 | node 4 | RECV ELECTION from node 3
+2026-12-14 00:37:32.465 | node 4 | SENT OK -> node 3
+2026-12-14 00:37:32.465 | node 4 | SENT COORDINATOR -> node 2
+2026-12-14 00:37:32.466 | node 4 | RECV ELECTION from node 0
+2026-12-14 00:37:32.466 | node 3 | RECV OK from node 4
+2026-12-14 00:37:32.466 | node 4 | SENT OK -> node 0
+2026-12-14 00:37:32.468 | node 3 | RECV COORDINATOR from node 4 (new leader = node 4)
+2026-12-14 00:37:32.468 | node 4 | SENT COORDINATOR -> node 3
+2026-12-14 00:37:32.469 | node 0 | RECV OK from node 4
+2026-12-14 00:37:35.615 | TEST   | ===== KILLED leader node 4 (kill -9) - survivors [0, 1, 2, 3] =====
+2026-12-14 00:37:37.009 | node 3 | MISSED HEARTBEAT 1/3 from leader node 4
+2026-12-14 00:37:37.024 | node 1 | MISSED HEARTBEAT 1/3 from leader node 4
+2026-12-14 00:37:37.041 | node 2 | MISSED HEARTBEAT 1/3 from leader node 4
+2026-12-14 00:37:37.041 | node 0 | MISSED HEARTBEAT 1/3 from leader node 4
+2026-12-14 00:37:38.525 | node 3 | MISSED HEARTBEAT 2/3 from leader node 4
+2026-12-14 00:37:38.541 | node 1 | MISSED HEARTBEAT 2/3 from leader node 4
+2026-12-14 00:37:38.557 | node 0 | MISSED HEARTBEAT 2/3 from leader node 4
+2026-12-14 00:37:38.557 | node 2 | MISSED HEARTBEAT 2/3 from leader node 4
+2026-12-14 00:37:40.041 | node 3 | MISSED HEARTBEAT 3/3 from leader node 4
+2026-12-14 00:37:40.041 | node 3 | FAILURE DETECTED: leader node 4 unreachable
+2026-12-14 00:37:40.041 | node 3 | START ELECTION (leader node 4 failed)
+2026-12-14 00:37:40.041 | node 3 | SENT ELECTION -> node 4
+2026-12-14 00:37:40.057 | node 1 | MISSED HEARTBEAT 3/3 from leader node 4
+2026-12-14 00:37:40.057 | node 1 | FAILURE DETECTED: leader node 4 unreachable
+2026-12-14 00:37:40.057 | node 1 | START ELECTION (leader node 4 failed)
+2026-12-14 00:37:40.057 | node 1 | SENT ELECTION -> node 2
+2026-12-14 00:37:40.073 | node 2 | MISSED HEARTBEAT 3/3 from leader node 4
+2026-12-14 00:37:40.074 | node 2 | RECV ELECTION from node 1
+2026-12-14 00:37:40.074 | node 2 | FAILURE DETECTED: leader node 4 unreachable
+2026-12-14 00:37:40.074 | node 2 | SENT OK -> node 1
+2026-12-14 00:37:40.075 | node 2 | START ELECTION (leader node 4 failed)
+2026-12-14 00:37:40.075 | node 2 | SENT ELECTION -> node 3
+2026-12-14 00:37:40.075 | node 1 | RECV OK from node 2
+2026-12-14 00:37:40.075 | node 1 | SENT ELECTION -> node 3
+2026-12-14 00:37:40.076 | node 0 | MISSED HEARTBEAT 3/3 from leader node 4
+2026-12-14 00:37:40.076 | node 0 | FAILURE DETECTED: leader node 4 unreachable
+2026-12-14 00:37:40.076 | node 0 | START ELECTION (leader node 4 failed)
+2026-12-14 00:37:40.076 | node 0 | SENT ELECTION -> node 1
+2026-12-14 00:37:40.076 | node 3 | RECV ELECTION from node 1
+2026-12-14 00:37:40.076 | node 3 | SENT OK -> node 1
+2026-12-14 00:37:40.076 | node 1 | RECV OK from node 3
+2026-12-14 00:37:40.076 | node 1 | SENT ELECTION -> node 4
+2026-12-14 00:37:40.089 | node 3 | RECV ELECTION from node 2
+2026-12-14 00:37:40.090 | node 3 | SENT OK -> node 2
+2026-12-14 00:37:40.091 | node 1 | RECV ELECTION from node 0
+2026-12-14 00:37:40.091 | node 1 | SENT OK -> node 0
+2026-12-14 00:37:40.091 | node 0 | RECV OK from node 1
+2026-12-14 00:37:40.091 | node 0 | SENT ELECTION -> node 2
+2026-12-14 00:37:40.093 | node 2 | RECV OK from node 3
+2026-12-14 00:37:40.093 | node 2 | SENT ELECTION -> node 4
+2026-12-14 00:37:40.093 | node 2 | RECV ELECTION from node 0
+2026-12-14 00:37:40.093 | node 2 | SENT OK -> node 0
+2026-12-14 00:37:40.093 | node 0 | RECV OK from node 2
+2026-12-14 00:37:40.093 | node 0 | SENT ELECTION -> node 3
+2026-12-14 00:37:40.105 | node 3 | RECV ELECTION from node 0
+2026-12-14 00:37:40.105 | node 3 | SENT OK -> node 0
+2026-12-14 00:37:40.105 | node 0 | RECV OK from node 3
+2026-12-14 00:37:40.105 | node 0 | SENT ELECTION -> node 4
+2026-12-14 00:37:40.554 | node 3 | NO REPLY from node 4 (timeout / unreachable)
+2026-12-14 00:37:40.554 | node 3 | ELECTED: I am the new leader
+2026-12-14 00:37:40.570 | node 0 | RECV COORDINATOR from node 3 (new leader = node 3)
+2026-12-14 00:37:40.571 | node 3 | SENT COORDINATOR -> node 0
+2026-12-14 00:37:40.586 | node 1 | NO REPLY from node 4 (timeout / unreachable)
+2026-12-14 00:37:40.586 | node 1 | RECV COORDINATOR from node 3 (new leader = node 3)
+2026-12-14 00:37:40.586 | node 3 | SENT COORDINATOR -> node 1
+2026-12-14 00:37:40.602 | node 2 | NO REPLY from node 4 (timeout / unreachable)
+2026-12-14 00:37:40.602 | node 2 | RECV COORDINATOR from node 3 (new leader = node 3)
+2026-12-14 00:37:40.602 | node 3 | SENT COORDINATOR -> node 2
+2026-12-14 00:37:40.617 | node 0 | NO REPLY from node 4 (timeout / unreachable)
+2026-12-14 00:37:40.665 | TEST   | ===== ALL SURVIVORS AGREE: leader = node 3 (5.04s after kill) =====
+2026-12-14 00:37:41.114 | node 3 | SENT COORDINATOR -> node 4 (unreachable)
+2026-12-14 00:37:43.675 | TEST   | ===== KILLED leader node 3 (kill -9) - survivors [0, 1, 2] =====
+2026-12-14 00:37:44.201 | node 0 | MISSED HEARTBEAT 1/3 from leader node 3
+2026-12-14 00:37:45.129 | node 1 | MISSED HEARTBEAT 1/3 from leader node 3
+2026-12-14 00:37:45.177 | node 2 | MISSED HEARTBEAT 1/3 from leader node 3
+2026-12-14 00:37:45.705 | node 0 | MISSED HEARTBEAT 2/3 from leader node 3
+2026-12-14 00:37:46.632 | node 1 | MISSED HEARTBEAT 2/3 from leader node 3
+2026-12-14 00:37:46.680 | node 2 | MISSED HEARTBEAT 2/3 from leader node 3
+2026-12-14 00:37:47.208 | node 0 | MISSED HEARTBEAT 3/3 from leader node 3
+2026-12-14 00:37:47.208 | node 0 | FAILURE DETECTED: leader node 3 unreachable
+2026-12-14 00:37:47.208 | node 0 | START ELECTION (leader node 3 failed)
+2026-12-14 00:37:47.208 | node 0 | SENT ELECTION -> node 1
+2026-12-14 00:37:47.224 | node 1 | RECV ELECTION from node 0
+2026-12-14 00:37:47.224 | node 1 | SENT OK -> node 0
+2026-12-14 00:37:47.224 | node 1 | START ELECTION (ELECTION from node 0)
+2026-12-14 00:37:47.224 | node 1 | SENT ELECTION -> node 2
+2026-12-14 00:37:47.224 | node 0 | RECV OK from node 1
+2026-12-14 00:37:47.224 | node 0 | SENT ELECTION -> node 2
+2026-12-14 00:37:47.240 | node 2 | RECV ELECTION from node 0
+2026-12-14 00:37:47.240 | node 2 | RECV ELECTION from node 1
+2026-12-14 00:37:47.241 | node 2 | SENT OK -> node 1
+2026-12-14 00:37:47.241 | node 2 | START ELECTION (ELECTION from node 1)
+2026-12-14 00:37:47.242 | node 2 | SENT OK -> node 0
+2026-12-14 00:37:47.243 | node 2 | SENT ELECTION -> node 3
+2026-12-14 00:37:47.244 | node 1 | RECV OK from node 2
+2026-12-14 00:37:47.244 | node 1 | SENT ELECTION -> node 3
+2026-12-14 00:37:47.246 | node 0 | RECV OK from node 2
+2026-12-14 00:37:47.246 | node 0 | SENT ELECTION -> node 3
+2026-12-14 00:37:47.751 | node 1 | NO REPLY from node 3 (timeout / unreachable)
+2026-12-14 00:37:47.752 | node 1 | SENT ELECTION -> node 4
+2026-12-14 00:37:47.753 | node 0 | NO REPLY from node 3 (timeout / unreachable)
+2026-12-14 00:37:47.753 | node 0 | SENT ELECTION -> node 4
+2026-12-14 00:37:47.754 | node 2 | NO REPLY from node 3 (timeout / unreachable)
+2026-12-14 00:37:47.754 | node 2 | SENT ELECTION -> node 4
+2026-12-14 00:37:48.263 | node 0 | NO REPLY from node 4 (timeout / unreachable)
+2026-12-14 00:37:48.265 | node 1 | NO REPLY from node 4 (timeout / unreachable)
+2026-12-14 00:37:48.267 | node 2 | NO REPLY from node 4 (timeout / unreachable)
+2026-12-14 00:37:48.267 | node 2 | ELECTED: I am the new leader
+2026-12-14 00:37:48.279 | node 0 | RECV COORDINATOR from node 2 (new leader = node 2)
+2026-12-14 00:37:48.279 | node 2 | SENT COORDINATOR -> node 0
+2026-12-14 00:37:48.279 | node 1 | RECV COORDINATOR from node 2 (new leader = node 2)
+2026-12-14 00:37:48.283 | node 2 | SENT COORDINATOR -> node 1
+2026-12-14 00:37:48.327 | TEST   | ===== ALL SURVIVORS AGREE: leader = node 2 (4.65s after kill) =====
+2026-12-14 00:37:48.788 | node 2 | SENT COORDINATOR -> node 3 (unreachable)
+2026-12-14 00:37:49.299 | node 2 | SENT COORDINATOR -> node 4 (unreachable)

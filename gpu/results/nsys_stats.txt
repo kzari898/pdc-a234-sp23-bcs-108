@@ -1,0 +1,4 @@
+$ /usr/local/bin/nsys stats -r cuda_gpu_trace -f csv -o async_prof async_prof.nsys-rep
+Generating SQLite file async_prof.sqlite from async_prof.nsys-rep
+Processing [async_prof.sqlite] with [/opt/nvidia/nsight-compute/2025.3.1/host/target-linux-x64/reports/cuda_gpu_trace.py] to [async_prof_cuda_gpu_trace.csv]... PROCESSED
+

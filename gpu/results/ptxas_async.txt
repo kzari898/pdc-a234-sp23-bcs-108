@@ -1,0 +1,7 @@
+$ nvcc -O3 -arch=sm_75 -Xptxas -v -o async async.cu
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z11blur_sharedPKhPhiiii' for 'sm_75'
+ptxas info    : Function properties for _Z11blur_sharedPKhPhiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 30 registers, used 1 barriers, 1296 bytes smem, 384 bytes cmem[0]
+ptxas info    : Compile time = 9.860 ms

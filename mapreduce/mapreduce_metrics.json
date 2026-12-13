@@ -1,0 +1,68 @@
+{
+  "roll": "SP23-BCS-108",
+  "workers": 2,
+  "elapsed_seconds": 11.581,
+  "top_path": "/api/search",
+  "top_count": 62703,
+  "runs": [
+    {
+      "workers": 1,
+      "elapsed_seconds": 18.44,
+      "all_runs_seconds": [
+        21.955,
+        18.44,
+        18.092
+      ],
+      "startup_seconds": 9.02,
+      "tasks_per_executor": null
+    },
+    {
+      "workers": 2,
+      "elapsed_seconds": 11.581,
+      "all_runs_seconds": [
+        12.82,
+        10.909,
+        11.581
+      ],
+      "startup_seconds": 9.01,
+      "tasks_per_executor": {
+        "1": {
+          "host": "192.168.18.104:57442",
+          "completedTasks": 24
+        },
+        "0": {
+          "host": "192.168.18.104:57443",
+          "completedTasks": 24
+        }
+      }
+    },
+    {
+      "workers": 4,
+      "elapsed_seconds": 9.399,
+      "all_runs_seconds": [
+        13.052,
+        9.399,
+        9.176
+      ],
+      "startup_seconds": 17.76,
+      "tasks_per_executor": {
+        "3": {
+          "host": "192.168.18.104:63571",
+          "completedTasks": 12
+        },
+        "2": {
+          "host": "192.168.18.104:63569",
+          "completedTasks": 12
+        },
+        "1": {
+          "host": "192.168.18.104:63574",
+          "completedTasks": 12
+        },
+        "0": {
+          "host": "192.168.18.104:63573",
+          "completedTasks": 12
+        }
+      }
+    }
+  ]
+}

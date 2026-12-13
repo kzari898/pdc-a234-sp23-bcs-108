@@ -1,0 +1,27 @@
+[
+  {
+    "killed_leader": 4,
+    "new_leader": 3,
+    "survivors": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "detection_seconds": 4.426,
+    "agreed_seconds": 5.044388500002242,
+    "within_10s": true
+  },
+  {
+    "killed_leader": 3,
+    "new_leader": 2,
+    "survivors": [
+      0,
+      1,
+      2
+    ],
+    "detection_seconds": 3.533,
+    "agreed_seconds": 4.652457600001071,
+    "within_10s": true
+  }
+]

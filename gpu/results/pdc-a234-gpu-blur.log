@@ -1,0 +1,129 @@
+[{"stream_name":"stdout","time":4.2637066,"data":"$ nvidia-smi --query-gpu=name --format=csv,noheader\n"}
+,{"stream_name":"stdout","time":4.26375808,"data":"Tesla T4\n"}
+,{"stream_name":"stdout","time":4.263762693,"data":"Tesla T4\n"}
+,{"stream_name":"stdout","time":4.263765133,"data":"\n"}
+,{"stream_name":"stdout","time":4.705498997,"data":"$ nvidia-smi\n"}
+,{"stream_name":"stdout","time":4.705526271,"data":"Sun Dec 13 19:59:44 2026       \n"}
+,{"stream_name":"stdout","time":4.70553085,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":4.705535159,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":4.705541012,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":4.705545162,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":4.705549337,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":4.705553662,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":4.70555811,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":4.705561702,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":4.705566366,"data":"| N/A   38C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":4.705570627,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":4.705574623,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":4.705578238,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":4.705581681,"data":"| N/A   45C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":4.705585392,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":4.705589507,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":4.705593264,"data":"\n"}
+,{"stream_name":"stdout","time":4.70559653,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":4.705600595,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":4.705618007,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":4.705622412,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":4.705626958,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":4.705631137,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":4.705636977,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":4.705652479,"data":"\n"}
+,{"stream_name":"stdout","time":4.7497135010000004,"data":"$ nvcc --version\n"}
+,{"stream_name":"stdout","time":4.749736717,"data":"nvcc: NVIDIA (R) Cuda compiler driver\n"}
+,{"stream_name":"stdout","time":4.749741473,"data":"Copyright (c) 2005-2025 NVIDIA Corporation\n"}
+,{"stream_name":"stdout","time":4.749745351,"data":"Built on Wed_Aug_20_01:58:59_PM_PDT_2025\n"}
+,{"stream_name":"stdout","time":4.749749211,"data":"Cuda compilation tools, release 13.0, V13.0.88\n"}
+,{"stream_name":"stdout","time":4.74975313,"data":"Build cuda_13.0.r13.0/compiler.36424714_0\n"}
+,{"stream_name":"stdout","time":4.749757211,"data":"\n"}
+,{"stream_name":"stdout","time":15.570215792,"data":"$ python gen_image.py SP23-BCS-108 image.raw\n"}
+,{"stream_name":"stdout","time":15.570252929,"data":"wrote 4096x4096 raw image to image.raw\n"}
+,{"stream_name":"stdout","time":15.570300401,"data":"\n"}
+,{"stream_name":"stdout","time":21.407502642,"data":"$ nvcc -O3 -arch=sm_75 -Xptxas -v -o naive naive.cu\n"}
+,{"stream_name":"stdout","time":21.407533502,"data":"ptxas info    : 0 bytes gmem\n"}
+,{"stream_name":"stdout","time":21.40754446,"data":"ptxas info    : Compiling entry function '_Z10blur_naivePKhPhii' for 'sm_75'\n"}
+,{"stream_name":"stdout","time":21.407547325,"data":"ptxas info    : Function properties for _Z10blur_naivePKhPhii\n"}
+,{"stream_name":"stdout","time":21.407549974,"data":"    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\n"}
+,{"stream_name":"stdout","time":21.407552413,"data":"ptxas info    : Used 56 registers, used 0 barriers, 376 bytes cmem[0]\n"}
+,{"stream_name":"stdout","time":21.40755486,"data":"ptxas info    : Compile time = 225.920 ms\n"}
+,{"stream_name":"stdout","time":21.407557267,"data":"\n"}
+,{"stream_name":"stdout","time":22.226459063,"data":"$ ./naive image.raw out_naive.raw 4096\n"}
+,{"stream_name":"stdout","time":22.226489064,"data":"kernel_ms=2.2913\n"}
+,{"stream_name":"stdout","time":22.226497847,"data":"\n"}
+,{"stream_name":"stdout","time":22.249777471,"data":"naive: 0 pixels differ from the NumPy reference\n"}
+,{"stream_name":"stdout","time":23.923479237,"data":"$ nvcc -O3 -arch=sm_75 -Xptxas -v -o optimized optimized.cu\n"}
+,{"stream_name":"stdout","time":23.923502497,"data":"ptxas info    : 0 bytes gmem\n"}
+,{"stream_name":"stdout","time":23.92350732,"data":"ptxas info    : Compiling entry function '_Z11blur_sharedPKhPhiiii' for 'sm_75'\n"}
+,{"stream_name":"stdout","time":23.923510921,"data":"ptxas info    : Function properties for _Z11blur_sharedPKhPhiiii\n"}
+,{"stream_name":"stdout","time":23.923514449,"data":"    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\n"}
+,{"stream_name":"stdout","time":23.92351807,"data":"ptxas info    : Used 30 registers, used 1 barriers, 1296 bytes smem, 384 bytes cmem[0]\n"}
+,{"stream_name":"stdout","time":23.923521918,"data":"ptxas info    : Compile time = 11.447 ms\n"}
+,{"stream_name":"stdout","time":23.923525781,"data":"\n"}
+,{"stream_name":"stdout","time":24.575961221,"data":"$ ./optimized image.raw out_optimized.raw 4096\n"}
+,{"stream_name":"stdout","time":24.576011073,"data":"kernel_ms=1.2823\n"}
+,{"stream_name":"stdout","time":24.576017057,"data":"\n"}
+,{"stream_name":"stdout","time":24.603169665,"data":"optimized: 0 pixels differ from the NumPy reference\n"}
+,{"stream_name":"stdout","time":26.008731911,"data":"$ nvcc -O3 -arch=sm_75 -Xptxas -v -o async async.cu\n"}
+,{"stream_name":"stdout","time":26.008757786,"data":"ptxas info    : 0 bytes gmem\n"}
+,{"stream_name":"stdout","time":26.00877299,"data":"ptxas info    : Compiling entry function '_Z11blur_sharedPKhPhiiii' for 'sm_75'\n"}
+,{"stream_name":"stdout","time":26.00877719,"data":"ptxas info    : Function properties for _Z11blur_sharedPKhPhiiii\n"}
+,{"stream_name":"stdout","time":26.008780743,"data":"    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\n"}
+,{"stream_name":"stdout","time":26.008784371,"data":"ptxas info    : Used 30 registers, used 1 barriers, 1296 bytes smem, 384 bytes cmem[0]\n"}
+,{"stream_name":"stdout","time":26.008788046,"data":"ptxas info    : Compile time = 9.860 ms\n"}
+,{"stream_name":"stdout","time":26.008806866,"data":"\n"}
+,{"stream_name":"stdout","time":26.666973673,"data":"$ ./async image.raw out_async.raw 4096\n"}
+,{"stream_name":"stdout","time":26.667011674,"data":"kernel_ms=1.0681\n"}
+,{"stream_name":"stdout","time":26.667019935,"data":"async_ms=2.1902\n"}
+,{"stream_name":"stdout","time":26.667022545000002,"data":"sync_ms=3.6958\n"}
+,{"stream_name":"stdout","time":26.667024943,"data":"band=0 h2d=0.0038,0.3741 kernel=0.3741,0.6511 d2h=0.6511,1.0925\n"}
+,{"stream_name":"stdout","time":26.667027454,"data":"band=1 h2d=0.0163,0.7461 kernel=0.7461,1.0116 d2h=1.0116,1.5138\n"}
+,{"stream_name":"stdout","time":26.66702994,"data":"band=2 h2d=0.0335,1.1772 kernel=1.1772,1.4404 d2h=1.4404,1.8587\n"}
+,{"stream_name":"stdout","time":26.667032596,"data":"band=3 h2d=0.0463,1.5955 kernel=1.5955,1.8603 d2h=1.8603,2.1883\n"}
+,{"stream_name":"stdout","time":26.667034939,"data":"\n"}
+,{"stream_name":"stdout","time":26.684875241,"data":"async: 0 pixels differ from the NumPy reference\n"}
+,{"stream_name":"stdout","time":26.685248918,"data":"{\"roll\": \"SP23-BCS-108\", \"version\": \"naive\", \"image_size\": \"4096x4096\", \"gpu\": \"T4\", \"kernel_ms\": 2.2913, \"speedup_vs_naive\": 1.0}\n"}
+,{"stream_name":"stdout","time":26.685472013000002,"data":"{\"roll\": \"SP23-BCS-108\", \"version\": \"optimized\", \"image_size\": \"4096x4096\", \"gpu\": \"T4\", \"kernel_ms\": 1.2823, \"speedup_vs_naive\": 1.79}\n"}
+,{"stream_name":"stdout","time":26.685686987,"data":"{\"roll\": \"SP23-BCS-108\", \"version\": \"async\", \"image_size\": \"4096x4096\", \"gpu\": \"T4\", \"kernel_ms\": 1.0681, \"speedup_vs_naive\": 2.15, \"async_ms\": 2.1902, \"sync_ms\": 3.6958}\n"}
+,{"stream_name":"stdout","time":30.228980504,"data":"$ /usr/local/cuda/bin/ncu --metrics smsp__inst_executed_op_shared_ld.sum,smsp__inst_executed_op_global_ld.sum,l1tex__t_bytes_pipe_lsu_mem_global_op_ld.sum,dram__bytes_read.sum,gpu__time_duration.sum -c 1 -k regex:blur ./naive image.raw o.raw 4096 1\n"}
+,{"stream_name":"stdout","time":30.229009602,"data":"==PROF== Connected to process 169 (/kaggle/working/naive)\n"}
+,{"stream_name":"stdout","time":30.229016434,"data":"==ERROR== ERR_NVGPUCTRPERM - The user does not have permission to access NVIDIA GPU Performance Counters on the target device 0. For instructions on enabling permissions and to get more information see https://developer.nvidia.com/ERR_NVGPUCTRPERM\n"}
+,{"stream_name":"stdout","time":30.229020748,"data":"kernel_ms=2.3388\n"}
+,{"stream_name":"stdout","time":30.229025864,"data":"==PROF== Disconnected from process 169\n"}
+,{"stream_name":"stdout","time":30.229029454,"data":"\n"}
+,{"stream_name":"stdout","time":31.659102503,"data":"$ /usr/local/cuda/bin/ncu --metrics smsp__inst_executed_op_shared_ld.sum,smsp__inst_executed_op_global_ld.sum,l1tex__t_bytes_pipe_lsu_mem_global_op_ld.sum,dram__bytes_read.sum,gpu__time_duration.sum -c 1 -k regex:blur ./optimized image.raw o.raw 4096 1\n"}
+,{"stream_name":"stdout","time":31.659158695,"data":"==PROF== Connected to process 200 (/kaggle/working/optimized)\n"}
+,{"stream_name":"stdout","time":31.65916582,"data":"==ERROR== ERR_NVGPUCTRPERM - The user does not have permission to access NVIDIA GPU Performance Counters on the target device 0. For instructions on enabling permissions and to get more information see https://developer.nvidia.com/ERR_NVGPUCTRPERM\n"}
+,{"stream_name":"stdout","time":31.659181096,"data":"kernel_ms=1.4114\n"}
+,{"stream_name":"stdout","time":31.659185656,"data":"==PROF== Disconnected from process 200\n"}
+,{"stream_name":"stdout","time":31.65918917,"data":"\n"}
+,{"stream_name":"stdout","time":38.050010301,"data":"$ /usr/local/bin/nsys profile -o async_prof --force-overwrite true ./async image.raw o.raw 4096 3\n"}
+,{"stream_name":"stdout","time":38.05004159,"data":"kernel_ms=1.0302\n"}
+,{"stream_name":"stdout","time":38.050047502,"data":"async_ms=2.1864\n"}
+,{"stream_name":"stdout","time":38.05005194,"data":"sync_ms=3.6675\n"}
+,{"stream_name":"stdout","time":38.050056322,"data":"band=0 h2d=0.0033,0.3668 kernel=0.3668,0.6247 d2h=0.6247,1.0598\n"}
+,{"stream_name":"stdout","time":38.050060786,"data":"band=1 h2d=0.0298,0.7438 kernel=0.7438,1.0013 d2h=1.0013,1.4862\n"}
+,{"stream_name":"stdout","time":38.050065718,"data":"band=2 h2d=0.0515,1.6009 kernel=1.6009,1.8556 d2h=1.8556,2.1834\n"}
+,{"stream_name":"stdout","time":38.050071029,"data":"band=3 h2d=0.0789,1.1666 kernel=1.1666,1.4210 d2h=1.4210,1.8515\n"}
+,{"stream_name":"stdout","time":38.050076516,"data":"Collecting data...\n"}
+,{"stream_name":"stdout","time":38.050081525,"data":"Generating '/tmp/nsys-report-9985.qdstrm'\n"}
+,{"stream_name":"stdout","time":38.050085859,"data":"\n"}
+,{"stream_name":"stdout","time":38.05008999,"data":"[1/1] [0%                          ] async_prof.nsys-rep\n"}
+,{"stream_name":"stdout","time":38.050094368,"data":"[1/1] [0%                          ] async_prof.nsys-rep\n"}
+,{"stream_name":"stdout","time":38.050098668,"data":"[1/1] [============57%             ] async_prof.nsys-rep\n"}
+,{"stream_name":"stdout","time":38.050102998,"data":"[1/1] [========================100%] async_prof.nsys-rep\n"}
+,{"stream_name":"stdout","time":38.050107301,"data":"[1/1] [========================100%] async_prof.nsys-rep\n"}
+,{"stream_name":"stdout","time":38.050111629,"data":"Generated:\n"}
+,{"stream_name":"stdout","time":38.050115983,"data":"\t/kaggle/working/async_prof.nsys-rep\n"}
+,{"stream_name":"stdout","time":38.050121381,"data":"\n"}
+,{"stream_name":"stdout","time":38.387728985,"data":"$ /usr/local/bin/nsys stats -r cuda_gpu_trace -f csv -o async_prof async_prof.nsys-rep\n"}
+,{"stream_name":"stdout","time":38.387757571,"data":"Generating SQLite file async_prof.sqlite from async_prof.nsys-rep\n"}
+,{"stream_name":"stdout","time":38.387762852,"data":"Processing [async_prof.sqlite] with [/opt/nvidia/nsight-compute/2025.3.1/host/target-linux-x64/reports/cuda_gpu_trace.py] to [async_prof_cuda_gpu_trace.csv]... PROCESSED\n"}
+,{"stream_name":"stdout","time":38.387767639,"data":"\n"}
+,{"stream_name":"stdout","time":38.387771702,"data":"\n"}
+,{"stream_name":"stdout","time":38.39219131,"data":"DONE\n"}
+,{"stream_name":"stderr","time":41.327425247,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":41.327452817,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":41.778935147,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":41.778967753,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":44.897813378,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":46.425464169,"data":"[NbConvertApp] Writing 338552 bytes to __results__.html\n"}
+]

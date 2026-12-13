@@ -1,0 +1,6 @@
+log.txt
+image.raw
+__pycache__/
+mapreduce/.spark-work/
+gpu/kaggle_build/
+*.raw

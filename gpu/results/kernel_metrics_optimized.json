@@ -1,0 +1,8 @@
+{
+  "roll": "SP23-BCS-108",
+  "version": "optimized",
+  "image_size": "4096x4096",
+  "gpu": "T4",
+  "kernel_ms": 1.2823,
+  "speedup_vs_naive": 1.79
+}

@@ -1,0 +1,2 @@
+failed (1): /usr/local/cuda/bin/ncu --metrics smsp__inst_executed_op_shared_ld.sum,smsp__inst_executed_op_global_ld.sum,l1tex__t_bytes_pipe_lsu_mem_global_op_ld.sum,dram__bytes_read.sum,gpu__time_duration.sum -c 1 -k regex:blur ./naive image.raw o.raw 4096 1
+failed (1): /usr/local/cuda/bin/ncu --metrics smsp__inst_executed_op_shared_ld.sum,smsp__inst_executed_op_global_ld.sum,l1tex__t_bytes_pipe_lsu_mem_global_op_ld.sum,dram__bytes_read.sum,gpu__time_duration.sum -c 1 -k regex:blur ./optimized image.raw o.raw 4096 1

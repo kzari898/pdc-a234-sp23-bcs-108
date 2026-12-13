@@ -1,0 +1,21 @@
+{
+  "input_bytes": 16777216,
+  "edge": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+    "cores": 8,
+    "python": "3.12.10",
+    "numpy": "2.5.1",
+    "read_seconds": 0.0063,
+    "compute_seconds": 0.4027,
+    "all_runs_seconds": [
+      0.4089,
+      0.4027,
+      0.396,
+      0.4333,
+      0.399
+    ],
+    "md5": "1895008c39134e9ddb69d05df2deaed1",
+    "wall_seconds": 2.761
+  }
+}

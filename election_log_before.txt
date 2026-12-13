@@ -1,0 +1,59 @@
+2026-12-14 00:37:31.425 | node 0 | UP on port 9000, peers [1, 2, 3, 4]
+2026-12-14 00:37:31.425 | node 1 | UP on port 9001, peers [0, 2, 3, 4]
+2026-12-14 00:37:31.430 | node 2 | UP on port 9002, peers [0, 1, 3, 4]
+2026-12-14 00:37:31.436 | node 3 | UP on port 9003, peers [0, 1, 2, 4]
+2026-12-14 00:37:31.450 | node 4 | UP on port 9004, peers [0, 1, 2, 3]
+2026-12-14 00:37:32.427 | node 0 | START ELECTION (startup)
+2026-12-14 00:37:32.427 | node 0 | SENT ELECTION -> node 1
+2026-12-14 00:37:32.429 | node 1 | START ELECTION (startup)
+2026-12-14 00:37:32.429 | node 1 | SENT ELECTION -> node 2
+2026-12-14 00:37:32.431 | node 2 | START ELECTION (startup)
+2026-12-14 00:37:32.431 | node 2 | SENT ELECTION -> node 3
+2026-12-14 00:37:32.433 | node 1 | RECV ELECTION from node 0
+2026-12-14 00:37:32.433 | node 1 | SENT OK -> node 0
+2026-12-14 00:37:32.433 | node 0 | RECV OK from node 1
+2026-12-14 00:37:32.433 | node 0 | SENT ELECTION -> node 2
+2026-12-14 00:37:32.437 | node 2 | RECV ELECTION from node 1
+2026-12-14 00:37:32.438 | node 3 | RECV ELECTION from node 2
+2026-12-14 00:37:32.438 | node 2 | RECV ELECTION from node 0
+2026-12-14 00:37:32.438 | node 3 | SENT OK -> node 2
+2026-12-14 00:37:32.438 | node 2 | SENT OK -> node 0
+2026-12-14 00:37:32.439 | node 3 | START ELECTION (startup)
+2026-12-14 00:37:32.439 | node 2 | RECV OK from node 3
+2026-12-14 00:37:32.439 | node 2 | SENT ELECTION -> node 4
+2026-12-14 00:37:32.440 | node 2 | SENT OK -> node 1
+2026-12-14 00:37:32.441 | node 0 | RECV OK from node 2
+2026-12-14 00:37:32.441 | node 4 | RECV ELECTION from node 2
+2026-12-14 00:37:32.441 | node 1 | RECV OK from node 2
+2026-12-14 00:37:32.441 | node 4 | SENT OK -> node 2
+2026-12-14 00:37:32.441 | node 1 | SENT ELECTION -> node 3
+2026-12-14 00:37:32.441 | node 4 | START ELECTION (ELECTION from node 2)
+2026-12-14 00:37:32.441 | node 4 | ELECTED: I am the new leader
+2026-12-14 00:37:32.441 | node 2 | RECV OK from node 4
+2026-12-14 00:37:32.442 | node 0 | SENT ELECTION -> node 3
+2026-12-14 00:37:32.442 | node 3 | SENT ELECTION -> node 4
+2026-12-14 00:37:32.442 | node 3 | RECV ELECTION from node 1
+2026-12-14 00:37:32.442 | node 3 | SENT OK -> node 1
+2026-12-14 00:37:32.444 | node 1 | RECV OK from node 3
+2026-12-14 00:37:32.445 | node 1 | SENT ELECTION -> node 4
+2026-12-14 00:37:32.446 | node 3 | RECV ELECTION from node 0
+2026-12-14 00:37:32.446 | node 0 | RECV COORDINATOR from node 4 (new leader = node 4)
+2026-12-14 00:37:32.446 | node 4 | SENT COORDINATOR -> node 0
+2026-12-14 00:37:32.448 | node 4 | RECV ELECTION from node 1
+2026-12-14 00:37:32.448 | node 4 | SENT OK -> node 1
+2026-12-14 00:37:32.448 | node 1 | RECV COORDINATOR from node 4 (new leader = node 4)
+2026-12-14 00:37:32.448 | node 3 | SENT OK -> node 0
+2026-12-14 00:37:32.448 | node 1 | RECV OK from node 4
+2026-12-14 00:37:32.449 | node 0 | RECV OK from node 3
+2026-12-14 00:37:32.449 | node 0 | SENT ELECTION -> node 4
+2026-12-14 00:37:32.450 | node 4 | SENT COORDINATOR -> node 1
+2026-12-14 00:37:32.464 | node 2 | RECV COORDINATOR from node 4 (new leader = node 4)
+2026-12-14 00:37:32.464 | node 4 | RECV ELECTION from node 3
+2026-12-14 00:37:32.465 | node 4 | SENT OK -> node 3
+2026-12-14 00:37:32.465 | node 4 | SENT COORDINATOR -> node 2
+2026-12-14 00:37:32.466 | node 4 | RECV ELECTION from node 0
+2026-12-14 00:37:32.466 | node 3 | RECV OK from node 4
+2026-12-14 00:37:32.466 | node 4 | SENT OK -> node 0
+2026-12-14 00:37:32.468 | node 3 | RECV COORDINATOR from node 4 (new leader = node 4)
+2026-12-14 00:37:32.468 | node 4 | SENT COORDINATOR -> node 3
+2026-12-14 00:37:32.469 | node 0 | RECV OK from node 4

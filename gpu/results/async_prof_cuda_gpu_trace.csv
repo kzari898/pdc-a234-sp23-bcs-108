@@ -1,0 +1,61 @@
+Start (ns),Duration (ns),CorrId,GrdX,GrdY,GrdZ,BlkX,BlkY,BlkZ,Reg/Trd,StcSMem (MB),DymSMem (MB),Bytes (MB),Throughput (MB/s),SrcMemKd,DstMemKd,Device,Ctx,GreenCtx,Strm,Name
+1051808761,1377439,260,,,,,,,,,,16.777,12163.482,Pinned,Device,Tesla T4 (0),1,,7,[CUDA memcpy Host-to-Device]
+1053378035,970312,264,128,128,1,32,8,1,30,0.001,0.000,,,,,Tesla T4 (0),1,,7,"blur_shared(const unsigned char *, unsigned char *, int, int, int, int)"
+1054357595,1285153,265,,,,,,,,,,16.777,13052.674,Device,Pinned,Tesla T4 (0),1,,7,[CUDA memcpy Device-to-Host]
+1055679195,1369886,270,,,,,,,,,,16.777,12230.590,Pinned,Device,Tesla T4 (0),1,,7,[CUDA memcpy Host-to-Device]
+1057066585,970440,272,128,128,1,32,8,1,30,0.001,0.000,,,,,Tesla T4 (0),1,,7,"blur_shared(const unsigned char *, unsigned char *, int, int, int, int)"
+1058045249,1282753,273,,,,,,,,,,16.777,13069.451,Device,Pinned,Tesla T4 (0),1,,7,[CUDA memcpy Device-to-Host]
+1059358593,1377502,278,,,,,,,,,,16.777,12163.482,Pinned,Device,Tesla T4 (0),1,,7,[CUDA memcpy Host-to-Device]
+1060752127,970184,280,128,128,1,32,8,1,30,0.001,0.000,,,,,Tesla T4 (0),1,,7,"blur_shared(const unsigned char *, unsigned char *, int, int, int, int)"
+1061726439,1282369,281,,,,,,,,,,16.777,13069.451,Device,Pinned,Tesla T4 (0),1,,7,[CUDA memcpy Device-to-Host]
+1063038055,1371775,286,,,,,,,,,,16.777,12213.813,Pinned,Device,Tesla T4 (0),1,,7,[CUDA memcpy Host-to-Device]
+1064426149,970057,288,128,128,1,32,8,1,30,0.001,0.000,,,,,Tesla T4 (0),1,,7,"blur_shared(const unsigned char *, unsigned char *, int, int, int, int)"
+1065398222,1283488,289,,,,,,,,,,16.777,13069.451,Device,Pinned,Tesla T4 (0),1,,7,[CUDA memcpy Device-to-Host]
+1068106732,352919,295,,,,,,,,,,4.202,11905.671,Pinned,Device,Tesla T4 (0),1,,14,[CUDA memcpy Host-to-Device]
+1068465635,368375,303,,,,,,,,,,4.211,11427.807,Pinned,Device,Tesla T4 (0),1,,15,[CUDA memcpy Host-to-Device]
+1068474915,245850,298,128,32,1,32,8,1,30,0.001,0.000,,,,,Tesla T4 (0),1,,14,"blur_shared(const unsigned char *, unsigned char *, int, int, int, int)"
+1068743900,422102,300,,,,,,,,,,4.194,9936.306,Device,Pinned,Tesla T4 (0),1,,14,[CUDA memcpy Device-to-Host]
+1068840858,414198,319,,,,,,,,,,4.202,10144.825,Pinned,Device,Tesla T4 (0),1,,17,[CUDA memcpy Host-to-Device]
+1068853081,246906,306,128,32,1,32,8,1,30,0.001,0.000,,,,,Tesla T4 (0),1,,15,"blur_shared(const unsigned char *, unsigned char *, int, int, int, int)"
+1069177298,428693,308,,,,,,,,,,4.194,9781.117,Device,Pinned,Tesla T4 (0),1,,15,[CUDA memcpy Device-to-Host]
+1069262287,428406,311,,,,,,,,,,4.211,9827.746,Pinned,Device,Tesla T4 (0),1,,16,[CUDA memcpy Host-to-Device]
+1069270671,246618,322,128,32,1,32,8,1,30,0.001,0.000,,,,,Tesla T4 (0),1,,17,"blur_shared(const unsigned char *, unsigned char *, int, int, int, int)"
+1069617159,336760,324,,,,,,,,,,4.194,12452.889,Device,Pinned,Tesla T4 (0),1,,17,[CUDA memcpy Device-to-Host]
+1069698661,246490,314,128,32,1,32,8,1,30,0.001,0.000,,,,,Tesla T4 (0),1,,16,"blur_shared(const unsigned char *, unsigned char *, int, int, int, int)"
+1069960766,327576,316,,,,,,,,,,4.194,12801.016,Device,Pinned,Tesla T4 (0),1,,16,[CUDA memcpy Device-to-Host]
+1070317558,368247,332,,,,,,,,,,4.202,11409.777,Pinned,Device,Tesla T4 (0),1,,14,[CUDA memcpy Host-to-Device]
+1070691245,373207,340,,,,,,,,,,4.211,11280.433,Pinned,Device,Tesla T4 (0),1,,15,[CUDA memcpy Host-to-Device]
+1070693741,245626,335,128,32,1,32,8,1,30,0.001,0.000,,,,,Tesla T4 (0),1,,14,"blur_shared(const unsigned char *, unsigned char *, int, int, int, int)"
+1070954118,419734,337,,,,,,,,,,4.194,9990.832,Device,Pinned,Tesla T4 (0),1,,14,[CUDA memcpy Device-to-Host]
+1071072035,418614,356,,,,,,,,,,4.202,10035.560,Pinned,Device,Tesla T4 (0),1,,17,[CUDA memcpy Host-to-Device]
+1071075907,246746,343,128,32,1,32,8,1,30,0.001,0.000,,,,,Tesla T4 (0),1,,15,"blur_shared(const unsigned char *, unsigned char *, int, int, int, int)"
+1071388764,413270,345,,,,,,,,,,4.194,10146.021,Device,Pinned,Tesla T4 (0),1,,15,[CUDA memcpy Device-to-Host]
+1071498009,413590,348,,,,,,,,,,4.211,10177.233,Pinned,Device,Tesla T4 (0),1,,16,[CUDA memcpy Host-to-Device]
+1071499641,246490,359,128,32,1,32,8,1,30,0.001,0.000,,,,,Tesla T4 (0),1,,17,"blur_shared(const unsigned char *, unsigned char *, int, int, int, int)"
+1071813105,343096,361,,,,,,,,,,4.194,12222.202,Device,Pinned,Tesla T4 (0),1,,17,[CUDA memcpy Device-to-Host]
+1071920751,246586,351,128,32,1,32,8,1,30,0.001,0.000,,,,,Tesla T4 (0),1,,16,"blur_shared(const unsigned char *, unsigned char *, int, int, int, int)"
+1072171753,320312,353,,,,,,,,,,4.194,13090.423,Device,Pinned,Tesla T4 (0),1,,16,[CUDA memcpy Device-to-Host]
+1072530304,354359,389,,,,,,,,,,4.202,11855.241,Pinned,Device,Tesla T4 (0),1,,14,[CUDA memcpy Host-to-Device]
+1072890455,371031,397,,,,,,,,,,4.211,11347.804,Pinned,Device,Tesla T4 (0),1,,15,[CUDA memcpy Host-to-Device]
+1072893207,246202,392,128,32,1,32,8,1,30,0.001,0.000,,,,,Tesla T4 (0),1,,14,"blur_shared(const unsigned char *, unsigned char *, int, int, int, int)"
+1073156560,420086,394,,,,,,,,,,4.194,9982.444,Device,Pinned,Tesla T4 (0),1,,14,[CUDA memcpy Device-to-Host]
+1073268494,416598,413,,,,,,,,,,4.202,10085.990,Pinned,Device,Tesla T4 (0),1,,17,[CUDA memcpy Host-to-Device]
+1073276750,247258,400,128,32,1,32,8,1,30,0.001,0.000,,,,,Tesla T4 (0),1,,15,"blur_shared(const unsigned char *, unsigned char *, int, int, int, int)"
+1073589574,413686,402,,,,,,,,,,4.194,10137.633,Device,Pinned,Tesla T4 (0),1,,15,[CUDA memcpy Device-to-Host]
+1073692195,415574,405,,,,,,,,,,4.211,10130.915,Pinned,Device,Tesla T4 (0),1,,16,[CUDA memcpy Host-to-Device]
+1073697283,246522,416,128,32,1,32,8,1,30,0.001,0.000,,,,,Tesla T4 (0),1,,17,"blur_shared(const unsigned char *, unsigned char *, int, int, int, int)"
+1074014140,342903,418,,,,,,,,,,4.194,12230.590,Device,Pinned,Tesla T4 (0),1,,17,[CUDA memcpy Device-to-Host]
+1074121209,246810,408,128,32,1,32,8,1,30,0.001,0.000,,,,,Tesla T4 (0),1,,16,"blur_shared(const unsigned char *, unsigned char *, int, int, int, int)"
+1074372787,320344,410,,,,,,,,,,4.194,13090.423,Device,Pinned,Tesla T4 (0),1,,16,[CUDA memcpy Device-to-Host]
+1074728074,356023,446,,,,,,,,,,4.202,11800.609,Pinned,Device,Tesla T4 (0),1,,14,[CUDA memcpy Host-to-Device]
+1075089889,370807,454,,,,,,,,,,4.211,11352.015,Pinned,Device,Tesla T4 (0),1,,15,[CUDA memcpy Host-to-Device]
+1075092705,246298,449,128,32,1,32,8,1,30,0.001,0.000,,,,,Tesla T4 (0),1,,14,"blur_shared(const unsigned char *, unsigned char *, int, int, int, int)"
+1075352987,421718,451,,,,,,,,,,4.194,9944.695,Device,Pinned,Tesla T4 (0),1,,14,[CUDA memcpy Device-to-Host]
+1075467672,415510,470,,,,,,,,,,4.202,10111.205,Pinned,Device,Tesla T4 (0),1,,17,[CUDA memcpy Host-to-Device]
+1075469080,247226,457,128,32,1,32,8,1,30,0.001,0.000,,,,,Tesla T4 (0),1,,15,"blur_shared(const unsigned char *, unsigned char *, int, int, int, int)"
+1075786032,415030,459,,,,,,,,,,4.194,10104.078,Device,Pinned,Tesla T4 (0),1,,15,[CUDA memcpy Device-to-Host]
+1075890478,427157,462,,,,,,,,,,4.211,9857.221,Pinned,Device,Tesla T4 (0),1,,16,[CUDA memcpy Host-to-Device]
+1075891086,246778,473,128,32,1,32,8,1,30,0.001,0.000,,,,,Tesla T4 (0),1,,17,"blur_shared(const unsigned char *, unsigned char *, int, int, int, int)"
+1076212294,354039,475,,,,,,,,,,4.194,11844.714,Device,Pinned,Tesla T4 (0),1,,17,[CUDA memcpy Device-to-Host]
+1076326787,246746,465,128,32,1,32,8,1,30,0.001,0.000,,,,,Tesla T4 (0),1,,16,"blur_shared(const unsigned char *, unsigned char *, int, int, int, int)"
+1076578973,320184,467,,,,,,,,,,4.194,13098.811,Device,Pinned,Tesla T4 (0),1,,16,[CUDA memcpy Device-to-Host]

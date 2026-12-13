@@ -1,0 +1,10 @@
+{
+  "roll": "SP23-BCS-108",
+  "version": "async",
+  "image_size": "4096x4096",
+  "gpu": "T4",
+  "kernel_ms": 1.0681,
+  "speedup_vs_naive": 2.15,
+  "async_ms": 2.1902,
+  "sync_ms": 3.6958
+}

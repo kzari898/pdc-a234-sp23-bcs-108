@@ -1,0 +1,15 @@
+{
+  "roll": "SP23-BCS-108",
+  "mode": "pipeline",
+  "num_workers": 3,
+  "elapsed_seconds": 1.1722,
+  "total_lines": 500000,
+  "status_counts": {
+    "2xx": 409615,
+    "3xx": 24947,
+    "4xx": 50161,
+    "5xx": 15277
+  },
+  "top_ip": "205.127.81.214",
+  "top_ip_requests": 304
+}
