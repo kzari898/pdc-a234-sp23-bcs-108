@@ -1,7 +1,7 @@
 """Build report/SP23-BCS-108.html and .pdf from the result files in the repo.
 Missing results (e.g. GPU or cloud runs not done yet) are shown as PENDING.
 Usage: python report/build_report.py"""
-import base64, csv, json, math, os, random, re, statistics, subprocess
+import base64, csv, json, os, re, statistics, subprocess
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -72,80 +72,59 @@ def f2(x, nd=2):
 
 
 # ------------------------------------------------------------------ SVG helpers
-# Hand-drawn ("sketchy") style: every edge is drawn twice as a slightly bent, jittered
-# stroke, fills sit a little off the outline like marker colouring, handwriting font.
-# Fixed seed so the PDF is identical on every rebuild.
-RNG = random.Random(108)
-HAND_FONT = "'Ink Free', 'Segoe Print', 'Comic Sans MS', cursive"
+# Clean black-and-white line drawings: white boxes with black outlines and black arrows.
+# Emphasis without colour: fill="bold" (thick border), "hatch" (diagonal lines) or "black"
+# (solid, white text). Every other fill/stroke colour passed in is drawn as plain white/black.
+INK = "#000"
 
 
-def _j(a):
-    return RNG.uniform(-a, a)
+def _fill(f):
+    return {"hatch": "url(#hatch)", "black": INK}.get(f, "#fff")
 
 
-def sline(x1, y1, x2, y2, color="#333", width=1.2, dash=False, passes=2):
-    L = math.hypot(x2 - x1, y2 - y1) or 1
-    nx, ny = -(y2 - y1) / L, (x2 - x1) / L  # unit normal
-    amp = min(2.2, 0.02 * L + 0.4)
-    d = ' stroke-dasharray="5 4"' if dash else ""
-    out = ""
-    for k in range(passes):
-        e = 0.6 + 0.3 * k
-        ax, ay, bx, by = x1 + _j(e), y1 + _j(e), x2 + _j(e), y2 + _j(e)
-        bend = _j(amp)
-        t = RNG.uniform(0.35, 0.65)
-        cx, cy = ax + (bx - ax) * t + nx * bend, ay + (by - ay) * t + ny * bend
-        out += (f'<path d="M{ax:.1f},{ay:.1f} Q{cx:.1f},{cy:.1f} {bx:.1f},{by:.1f}" fill="none" '
-                f'stroke="{color}" stroke-width="{width * (1 if k == 0 else 0.7):.2f}" '
-                f'stroke-linecap="round" opacity="{0.95 if k == 0 else 0.6}"{d}/>')
-    return out
+def srect(x, y, w, h, fill="white", stroke=INK, width=1.1, dash=False):
+    d = ' stroke-dasharray="5 3"' if dash else ""
+    sw = 2.4 if fill == "bold" else width
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{_fill(fill)}" stroke="{INK}" '
+            f'stroke-width="{sw}"{d}/>')
 
 
-def srect(x, y, w, h, fill="none", stroke="#3b6ea5", width=1.2, passes=2):
-    s = min(1.2, min(w, h) * 0.08)  # small shapes wobble less
-    out = ""
-    if fill != "none":
-        o = s * 1.5
-        pts = [(x + _j(o) + o * 0.6, y + _j(o) + o * 0.6), (x + w + _j(o), y + _j(o) + o * 0.4),
-               (x + w + _j(o) - o * 0.4, y + h + _j(o)), (x + _j(o), y + h + _j(o) - o * 0.5)]
-        out += f'<polygon points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in pts)}" fill="{fill}" opacity="0.92"/>'
-    if stroke != "none":
-        ov = min(2.5, min(w, h) * 0.12)  # corners overshoot a little, like pen strokes
-        out += sline(x - ov, y, x + w + _j(ov), y, stroke, width, passes=passes)
-        out += sline(x + w, y - _j(ov), x + w, y + h + ov, stroke, width, passes=passes)
-        out += sline(x + w + ov, y + h, x - _j(ov), y + h, stroke, width, passes=passes)
-        out += sline(x, y + h + _j(ov), x, y - ov, stroke, width, passes=passes)
-    return out
-
-
-def box(x, y, w, h, text, fill="#eef4fb", stroke="#3b6ea5", fs=10, bold=False, rx=4, tc="#1d1d1d"):
+def box(x, y, w, h, text, fill="white", stroke=INK, fs=10, bold=False, rx=0, tc=None, dash=False):
     lines = text.split("\n")
-    out = srect(x, y, w, h, fill, stroke)
+    tc = "#fff" if fill == "black" else INK
+    out = srect(x, y, w, h, fill, dash=dash)
     for i, l in enumerate(lines):
         ty = y + h / 2 + (i - (len(lines) - 1) / 2) * (fs + 2) + fs * 0.35
         out += (f'<text x="{x + w / 2}" y="{ty}" font-size="{fs}" text-anchor="middle" fill="{tc}"'
-                f'{" font-weight=\"bold\"" if bold else ""}>{l}</text>')
+                f'{" font-weight=\"bold\"" if bold or fill == "bold" else ""}>{l}</text>')
     return out
 
 
-def arrow(x1, y1, x2, y2, label="", dash=False, color="#444", fs=8.5, ly=-4):
-    out = sline(x1, y1, x2, y2, color, 1.3, dash)
-    a = math.atan2(y2 - y1, x2 - x1)
-    for side in (-1, 1):  # two quick pen strokes for the head
-        h = a + math.pi + side * math.radians(26 + _j(5))
-        out += sline(x2, y2, x2 + 7 * math.cos(h), y2 + 7 * math.sin(h), color, 1.3, passes=1)
+def arrow(x1, y1, x2, y2, label="", dash=False, color=INK, fs=8.5, ly=-4):
+    d = ' stroke-dasharray="5 3"' if dash else ""
+    out = (f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{INK}" stroke-width="1.1" '
+           f'marker-end="url(#ah)"{d}/>')
     if label:
-        out += f'<text x="{(x1 + x2) / 2}" y="{(y1 + y2) / 2 + ly}" font-size="{fs}" text-anchor="middle" fill="{color}">{label}</text>'
+        out += (f'<text x="{(x1 + x2) / 2}" y="{(y1 + y2) / 2 + ly}" font-size="{fs}" '
+                f'text-anchor="middle" fill="{INK}">{label}</text>')
     return out
 
 
-def text(x, y, t, fs=9, anchor="start", weight="normal", color="#222"):
-    return f'<text x="{x}" y="{y}" font-size="{fs}" text-anchor="{anchor}" font-weight="{weight}" fill="{color}">{t}</text>'
+def text(x, y, t, fs=9, anchor="start", weight="normal", color=INK):
+    # coloured notes from the old drawings become italic black
+    it = ' font-style="italic"' if color not in (INK, "#222") else ""
+    return (f'<text x="{x}" y="{y}" font-size="{fs}" text-anchor="{anchor}" font-weight="{weight}" '
+            f'fill="{INK}"{it}>{t}</text>')
 
 
 def svg(w, h, body):
     return (f'<svg viewBox="0 0 {w} {h}" width="100%" xmlns="http://www.w3.org/2000/svg" '
-            f'font-family="{HAND_FONT}">' + body + "</svg>")
+            'font-family="Segoe UI, Arial, sans-serif">'
+            '<defs><marker id="ah" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7" '
+            'markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>'
+            '<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" '
+            'patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#000" '
+            'stroke-width="0.9"/></pattern></defs>' + body + "</svg>")
 
 
 def diagram_part1():
@@ -177,11 +156,11 @@ def diagram_part1():
     # threaded
     y1 = 192
     b += text(0, y1, "(c) Multithreading — same code as (a), multiprocessing.pool.ThreadPool(N)", 10, weight="bold")
-    b += srect(98, y1 + 8, 300, 62, "#fbeaea", "#b03a2e")
+    b += srect(98, y1 + 8, 300, 62, dash=True)
     b += text(104, y1 + 20, "ONE Python process", 8.5, weight="bold", color="#b03a2e")
     for i in range(3):
         b += box(106 + i * 97, y1 + 27, 90, 18, f"thread {i + 1}: P→F→A", "#fff", "#b03a2e", fs=8)
-    b += box(150, y1 + 50, 200, 16, "GIL: one thread runs Python at a time", "#b03a2e", "#b03a2e", fs=8, tc="#fff")
+    b += box(150, y1 + 50, 200, 16, "GIL: one thread runs Python at a time", "black", fs=8)
     b += box(0, y1 + 19, 70, 40, "log.txt")
     b += arrow(70, y1 + 39, 96, y1 + 39)
     b += arrow(398, y1 + 39, 440, y1 + 39, "merge")
@@ -203,7 +182,7 @@ def diagram_part2():
         b += arrow(x, y, X + (x - X) * 0.18, Y + (y - Y) * 0.18, dash=True, color="#3b6ea5")
     for i, (x, y) in pos.items():
         lead = i == 4
-        b += box(x - 34, y - 16, 68, 32, f"node {i}\n:{9000 + i}", "#fde2a7" if lead else "#eef4fb",
+        b += box(x - 34, y - 16, 68, 32, f"node {i}\n:{9000 + i}", "bold" if lead else "white",
                  "#c47f00" if lead else "#3b6ea5", fs=9, bold=lead)
     b += text(cx, 230, "dashed = heartbeat to the leader every 1 s", 8.5, "middle", color="#3b6ea5")
     lx = 330
@@ -226,16 +205,16 @@ def diagram_part3():
     # image grid
     for i in range(6):
         for j in range(6):
-            b += srect(10 + j * 22, 45 + i * 22, 22, 22, "#cfe0f5" if (i, j) == (2, 3) else "#f4f7fb", "#9db7d6", 0.9, passes=1)
+            b += srect(10 + j * 22, 45 + i * 22, 22, 22, "hatch" if (i, j) == (2, 3) else "white", width=0.6)
     b += text(76, 190, "4096×4096 image = 128×128 tiles", 8.5, "middle")
     b += arrow(142, 100, 200, 100, "one block")
     # tile
-    b += srect(205, 45, 140, 140, "#fff3e0", "#d9822b")
-    b += srect(213, 53, 124, 124, "#ffe0b2", "#d9822b")
+    b += srect(205, 45, 140, 140, "hatch")
+    b += srect(213, 53, 124, 124, "white", width=1.6)
     b += text(275, 110, "32×32 output", 9, "middle", weight="bold")
     b += text(275, 123, "tile", 9, "middle")
     b += text(275, 198, "__shared__ tile[36][36] = 1296 B", 8.5, "middle")
-    b += text(275, 41, "2-px halo (loaded once, clamped)", 8, "middle", color="#d9822b")
+    b += text(275, 41, "hatched ring = 2-px halo (loaded once, clamped)", 8, "middle", color="#d9822b")
     b += text(360, 60, "• 256 threads load 36×36 bytes cooperatively;", 8.8)
     b += text(360, 74, "   neighbouring threads read neighbouring bytes", 8.8)
     b += text(360, 88, "   of a row → coalesced global loads", 8.8)
@@ -245,25 +224,27 @@ def diagram_part3():
     b += text(360, 156, "Async: 4 bands of 1024 rows, one stream each:", 8.8, weight="bold")
     for k in range(4):
         x = 360 + k * 28
-        b += srect(x, 166 + k * 9, 26, 8, "#5b8fd1", "#3d6fb0", 0.8, passes=1)
-        b += srect(x + 26, 166 + k * 9, 18, 8, "#e8913a", "#c06f1e", 0.8, passes=1)
-        b += srect(x + 44, 166 + k * 9, 26, 8, "#5bb36a", "#3f8f4d", 0.8, passes=1)
-    b += text(360, 214, "H2D copy | kernel | D2H copy — band b+1 upload overlaps band b kernel", 8)
-    return svg(640, 222, b)
+        b += srect(x, 166 + k * 9, 26, 8, "white", width=0.8)
+        b += srect(x + 26, 166 + k * 9, 18, 8, "hatch", width=0.8)
+        b += srect(x + 44, 166 + k * 9, 26, 8, "black", width=0.8)
+    b += text(360, 212, "white = H2D copy, hatched = kernel, black = D2H copy", 8)
+    b += text(360, 222, "band b+1 upload overlaps band b kernel", 8)
+    return svg(640, 228, b)
 
 
 def diagram_part5():
     b = text(0, 12, "Spark standalone (Option B): separate master, worker and executor processes on one machine", 9.5, weight="bold")
     b += box(0, 30, 120, 50, "driver\nrun_spark.py\n(SparkContext, UI :4040)", "#fff3e0", "#d9822b", fs=8.5)
     b += arrow(120, 55, 190, 55, "register app")
-    b += box(192, 30, 120, 50, "Master\nspark://127.0.0.1:7077\nUI :8080", "#fde2a7", "#c47f00", fs=8.5)
+    b += box(192, 30, 120, 50, "Master\nspark://127.0.0.1:7077\nUI :8080", "bold", fs=8.5)
     for k in range(2):
         y = 105 + k * 62
-        b += arrow(252, 80, 90 + k * 290, y - 2, "launch executor" if k == 0 else "", dash=True)
+        b += arrow(252, 80, 90 + k * 290, y - 2, dash=True)
         b += box(10 + k * 290, y, 260, 52, "", "#eef4fb", "#3b6ea5")
         b += text(20 + k * 290, y + 14, f"Worker {k + 1} (1 core, 1 GB)", 9, weight="bold")
         b += box(20 + k * 290, y + 20, 115, 26, f"Executor JVM {k}", "#fff", "#3b6ea5", fs=8.5)
         b += box(140 + k * 290, y + 20, 115, 26, "Python worker", "#fff", "#3b6ea5", fs=8.5)
+    b += text(318, 118, "launch executors", 8.5)
     b += text(330, 40, "log.txt → 8 partitions (minPartitions=8)", 8.8)
     b += text(330, 54, "Map: line → (path, 1)        [8 tasks]", 8.8)
     b += text(330, 68, "Shuffle by path → Reduce: sum   [8 tasks]", 8.8)
