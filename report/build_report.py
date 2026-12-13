@@ -1,7 +1,7 @@
 """Build report/SP23-BCS-108.html and .pdf from the result files in the repo.
 Missing results (e.g. GPU or cloud runs not done yet) are shown as PENDING.
 Usage: python report/build_report.py"""
-import base64, csv, json, os, re, statistics, subprocess
+import base64, csv, json, math, os, random, re, statistics, subprocess
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -72,9 +72,55 @@ def f2(x, nd=2):
 
 
 # ------------------------------------------------------------------ SVG helpers
+# Hand-drawn ("sketchy") style: every edge is drawn twice as a slightly bent, jittered
+# stroke, fills sit a little off the outline like marker colouring, handwriting font.
+# Fixed seed so the PDF is identical on every rebuild.
+RNG = random.Random(108)
+HAND_FONT = "'Ink Free', 'Segoe Print', 'Comic Sans MS', cursive"
+
+
+def _j(a):
+    return RNG.uniform(-a, a)
+
+
+def sline(x1, y1, x2, y2, color="#333", width=1.2, dash=False, passes=2):
+    L = math.hypot(x2 - x1, y2 - y1) or 1
+    nx, ny = -(y2 - y1) / L, (x2 - x1) / L  # unit normal
+    amp = min(2.2, 0.02 * L + 0.4)
+    d = ' stroke-dasharray="5 4"' if dash else ""
+    out = ""
+    for k in range(passes):
+        e = 0.6 + 0.3 * k
+        ax, ay, bx, by = x1 + _j(e), y1 + _j(e), x2 + _j(e), y2 + _j(e)
+        bend = _j(amp)
+        t = RNG.uniform(0.35, 0.65)
+        cx, cy = ax + (bx - ax) * t + nx * bend, ay + (by - ay) * t + ny * bend
+        out += (f'<path d="M{ax:.1f},{ay:.1f} Q{cx:.1f},{cy:.1f} {bx:.1f},{by:.1f}" fill="none" '
+                f'stroke="{color}" stroke-width="{width * (1 if k == 0 else 0.7):.2f}" '
+                f'stroke-linecap="round" opacity="{0.95 if k == 0 else 0.6}"{d}/>')
+    return out
+
+
+def srect(x, y, w, h, fill="none", stroke="#3b6ea5", width=1.2, passes=2):
+    s = min(1.2, min(w, h) * 0.08)  # small shapes wobble less
+    out = ""
+    if fill != "none":
+        o = s * 1.5
+        pts = [(x + _j(o) + o * 0.6, y + _j(o) + o * 0.6), (x + w + _j(o), y + _j(o) + o * 0.4),
+               (x + w + _j(o) - o * 0.4, y + h + _j(o)), (x + _j(o), y + h + _j(o) - o * 0.5)]
+        out += f'<polygon points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in pts)}" fill="{fill}" opacity="0.92"/>'
+    if stroke != "none":
+        ov = min(2.5, min(w, h) * 0.12)  # corners overshoot a little, like pen strokes
+        out += sline(x - ov, y, x + w + _j(ov), y, stroke, width, passes=passes)
+        out += sline(x + w, y - _j(ov), x + w, y + h + ov, stroke, width, passes=passes)
+        out += sline(x + w + ov, y + h, x - _j(ov), y + h, stroke, width, passes=passes)
+        out += sline(x, y + h + _j(ov), x, y - ov, stroke, width, passes=passes)
+    return out
+
+
 def box(x, y, w, h, text, fill="#eef4fb", stroke="#3b6ea5", fs=10, bold=False, rx=4, tc="#1d1d1d"):
     lines = text.split("\n")
-    out = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}"/>'
+    out = srect(x, y, w, h, fill, stroke)
     for i, l in enumerate(lines):
         ty = y + h / 2 + (i - (len(lines) - 1) / 2) * (fs + 2) + fs * 0.35
         out += (f'<text x="{x + w / 2}" y="{ty}" font-size="{fs}" text-anchor="middle" fill="{tc}"'
@@ -83,9 +129,11 @@ def box(x, y, w, h, text, fill="#eef4fb", stroke="#3b6ea5", fs=10, bold=False, r
 
 
 def arrow(x1, y1, x2, y2, label="", dash=False, color="#444", fs=8.5, ly=-4):
-    d = ' stroke-dasharray="4 3"' if dash else ""
-    out = (f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{color}" stroke-width="1.3"'
-           f' marker-end="url(#ah)"{d}/>')
+    out = sline(x1, y1, x2, y2, color, 1.3, dash)
+    a = math.atan2(y2 - y1, x2 - x1)
+    for side in (-1, 1):  # two quick pen strokes for the head
+        h = a + math.pi + side * math.radians(26 + _j(5))
+        out += sline(x2, y2, x2 + 7 * math.cos(h), y2 + 7 * math.sin(h), color, 1.3, passes=1)
     if label:
         out += f'<text x="{(x1 + x2) / 2}" y="{(y1 + y2) / 2 + ly}" font-size="{fs}" text-anchor="middle" fill="{color}">{label}</text>'
     return out
@@ -96,9 +144,8 @@ def text(x, y, t, fs=9, anchor="start", weight="normal", color="#222"):
 
 
 def svg(w, h, body):
-    return (f'<svg viewBox="0 0 {w} {h}" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial">'
-            '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">'
-            '<path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>' + body + "</svg>")
+    return (f'<svg viewBox="0 0 {w} {h}" width="100%" xmlns="http://www.w3.org/2000/svg" '
+            f'font-family="{HAND_FONT}">' + body + "</svg>")
 
 
 def diagram_part1():
@@ -108,9 +155,9 @@ def diagram_part1():
     b += box(0, 30, 70, 50, "log.txt\n500k lines")
     b += arrow(70, 55, 110, 55, "split")
     for i in range(4):
-        y = 22 + i * 17
+        y = 18 + i * 19
         b += box(112, y, 210, 14, f"process {i + 1}: Parse → Filter → Aggregate (chunk {i + 1})", fs=8)
-    b += text(217, 96, "N = 1, 2, 4, 8 byte-range chunks, one per process", 8, "middle", color="#555")
+    b += text(217, 103, "N = 1, 2, 4, 8 byte-range chunks, one per process", 8, "middle", color="#555")
     b += arrow(322, 55, 362, 55, "partials")
     b += box(364, 35, 100, 40, "root: merge\nper-IP + buckets")
     b += arrow(464, 55, 500, 55)
@@ -130,7 +177,7 @@ def diagram_part1():
     # threaded
     y1 = 192
     b += text(0, y1, "(c) Multithreading — same code as (a), multiprocessing.pool.ThreadPool(N)", 10, weight="bold")
-    b += f'<rect x="98" y="{y1 + 8}" width="300" height="62" rx="5" fill="#fbeaea" stroke="#b03a2e"/>'
+    b += srect(98, y1 + 8, 300, 62, "#fbeaea", "#b03a2e")
     b += text(104, y1 + 20, "ONE Python process", 8.5, weight="bold", color="#b03a2e")
     for i in range(3):
         b += box(106 + i * 97, y1 + 27, 90, 18, f"thread {i + 1}: P→F→A", "#fff", "#b03a2e", fs=8)
@@ -179,12 +226,12 @@ def diagram_part3():
     # image grid
     for i in range(6):
         for j in range(6):
-            b += f'<rect x="{10 + j * 22}" y="{45 + i * 22}" width="22" height="22" fill="{"#cfe0f5" if (i, j) == (2, 3) else "#f4f7fb"}" stroke="#9db7d6"/>'
+            b += srect(10 + j * 22, 45 + i * 22, 22, 22, "#cfe0f5" if (i, j) == (2, 3) else "#f4f7fb", "#9db7d6", 0.9, passes=1)
     b += text(76, 190, "4096×4096 image = 128×128 tiles", 8.5, "middle")
     b += arrow(142, 100, 200, 100, "one block")
     # tile
-    b += f'<rect x="205" y="45" width="140" height="140" fill="#fff3e0" stroke="#d9822b"/>'
-    b += f'<rect x="213" y="53" width="124" height="124" fill="#ffe0b2" stroke="#d9822b"/>'
+    b += srect(205, 45, 140, 140, "#fff3e0", "#d9822b")
+    b += srect(213, 53, 124, 124, "#ffe0b2", "#d9822b")
     b += text(275, 110, "32×32 output", 9, "middle", weight="bold")
     b += text(275, 123, "tile", 9, "middle")
     b += text(275, 198, "__shared__ tile[36][36] = 1296 B", 8.5, "middle")
@@ -198,9 +245,9 @@ def diagram_part3():
     b += text(360, 156, "Async: 4 bands of 1024 rows, one stream each:", 8.8, weight="bold")
     for k in range(4):
         x = 360 + k * 28
-        b += f'<rect x="{x}" y="{166 + k * 9}" width="26" height="8" fill="#5b8fd1"/>'
-        b += f'<rect x="{x + 26}" y="{166 + k * 9}" width="18" height="8" fill="#e8913a"/>'
-        b += f'<rect x="{x + 44}" y="{166 + k * 9}" width="26" height="8" fill="#5bb36a"/>'
+        b += srect(x, 166 + k * 9, 26, 8, "#5b8fd1", "#3d6fb0", 0.8, passes=1)
+        b += srect(x + 26, 166 + k * 9, 18, 8, "#e8913a", "#c06f1e", 0.8, passes=1)
+        b += srect(x + 44, 166 + k * 9, 26, 8, "#5bb36a", "#3f8f4d", 0.8, passes=1)
     b += text(360, 214, "H2D copy | kernel | D2H copy — band b+1 upload overlaps band b kernel", 8)
     return svg(640, 222, b)
 
