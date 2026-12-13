@@ -42,7 +42,8 @@ Run on a Kaggle T4: `python gpu/push_kaggle.py <kaggle-user>` bundles the source
 python cloud_edge/time_cloud.py --edge-only
 python cloud_edge/time_cloud.py ubuntu@<VM-IP> --key <key.pem>
 ```
-Results: `cloud_edge/timings.json`; notes in `cloud_edge/NOTES.md`.
+The cloud run used a GitHub Codespaces VM over SSH (`--ssh-config`); see `cloud_edge/NOTES.md` for why and how.
+Results: `cloud_edge/timings.json`; discussion text: `cloud_edge/discussion.html`.
 
 ## Part V — MapReduce top-20 paths (`mapreduce/`)
 `mapper.py` / `reducer.py` (adapted Appendix C starter; local check: `python mapreduce/mapper.py < log.txt | python mapreduce/reducer.py`).

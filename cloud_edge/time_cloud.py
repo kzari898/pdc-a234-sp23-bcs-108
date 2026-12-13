@@ -3,6 +3,7 @@
 
 Usage: python cloud_edge/time_cloud.py --edge-only
        python cloud_edge/time_cloud.py user@VM_IP --key path/to/key.pem
+       python cloud_edge/time_cloud.py cs.<codespace>.main --ssh-config cs_config
 Steps for the cloud run: upload image.raw + blur_cpu.py with scp (timed), run blur_cpu.py
 over ssh (its own compute time + the ssh round trip are recorded), download the result
 with scp (timed), and check the cloud output is byte-identical to the edge output.
@@ -17,7 +18,7 @@ OUT_JSON = os.path.join(HERE, "timings.json")
 
 def timed(cmd):
     t = time.perf_counter()
-    p = subprocess.run(cmd, capture_output=True, text=True)
+    p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     el = time.perf_counter() - t
     if p.returncode:
         sys.exit(f"failed: {' '.join(cmd)}\n{p.stdout}{p.stderr}")
@@ -32,6 +33,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("target", nargs="?", help="user@host of the cloud VM")
     ap.add_argument("--key", help="SSH private key file")
+    ap.add_argument("--ssh-config", help="ssh config file (e.g. from `gh codespace ssh --config`)")
     ap.add_argument("--edge-only", action="store_true")
     a = ap.parse_args()
     if not os.path.exists(IMG):
@@ -47,18 +49,23 @@ if __name__ == "__main__":
     if not a.edge_only:
         if not a.target:
             sys.exit("give user@host (or --edge-only)")
-        ssh = ["-o", "StrictHostKeyChecking=accept-new"] + (["-i", a.key] if a.key else [])
+        ssh = ["-o", "StrictHostKeyChecking=accept-new"] + (["-i", a.key] if a.key else []) + \
+              (["-F", a.ssh_config] if a.ssh_config else [])
         # untimed setup: folder + numpy on the VM
         timed(["ssh", *ssh, a.target, "mkdir -p pdc && (python3 -c 'import numpy' 2>/dev/null || "
                "pip3 install --user numpy || sudo apt-get install -y python3-numpy)"])
 
+        # connection set-up alone (empty command), so it can be separated from transfer time
+        conn = sorted(timed(["ssh", *ssh, a.target, "true"])[0] for _ in range(3))[1]
         up, _ = timed(["scp", *ssh, IMG, os.path.join(HERE, "blur_cpu.py"), f"{a.target}:pdc/"])
         run, out = timed(["ssh", *ssh, a.target, "cd pdc && python3 blur_cpu.py image.raw out.raw"])
         down, _ = timed(["scp", *ssh, f"{a.target}:pdc/out.raw", os.path.join(HERE, "out_cloud.raw")])
         cloud = last_json(out)
         res["cloud"] = cloud | {"ssh_run_wall_seconds": round(run, 3)}
-        res["transfer"] = {"upload_seconds": round(up, 3), "download_seconds": round(down, 3),
-                           "upload_MBps": round(res["input_bytes"] / up / 1e6, 2)}
+        res["transfer"] = {"connect_seconds": round(conn, 3), "upload_seconds": round(up, 3),
+                           "download_seconds": round(down, 3),
+                           "upload_MBps": round(res["input_bytes"] / up / 1e6, 2),
+                           "upload_MBps_excl_connect": round(res["input_bytes"] / max(up - conn, 1e-3) / 1e6, 2)}
         res["cloud_total_seconds"] = round(up + run + down, 3)
         res["outputs_identical"] = cloud["md5"] == res["edge"]["md5"]
         print("cloud:", res["cloud"])

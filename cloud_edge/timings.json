@@ -6,16 +6,43 @@
     "cores": 8,
     "python": "3.12.10",
     "numpy": "2.5.1",
-    "read_seconds": 0.0063,
-    "compute_seconds": 0.4027,
+    "read_seconds": 0.0077,
+    "compute_seconds": 0.4243,
     "all_runs_seconds": [
-      0.4089,
-      0.4027,
-      0.396,
-      0.4333,
-      0.399
+      0.4235,
+      0.4243,
+      0.4077,
+      0.4758,
+      0.4422
     ],
     "md5": "1895008c39134e9ddb69d05df2deaed1",
-    "wall_seconds": 2.761
-  }
+    "wall_seconds": 2.909
+  },
+  "cloud": {
+    "os": "Linux-6.8.0-1070-azure-x86_64-with-glibc2.39",
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "cores": 2,
+    "python": "3.14.2",
+    "numpy": "2.5.5",
+    "read_seconds": 0.0147,
+    "compute_seconds": 0.2588,
+    "all_runs_seconds": [
+      0.3077,
+      0.2588,
+      0.2594,
+      0.2559,
+      0.2553
+    ],
+    "md5": "1895008c39134e9ddb69d05df2deaed1",
+    "ssh_run_wall_seconds": 8.445
+  },
+  "transfer": {
+    "connect_seconds": 6.266,
+    "upload_seconds": 15.391,
+    "download_seconds": 11.199,
+    "upload_MBps": 1.09,
+    "upload_MBps_excl_connect": 1.84
+  },
+  "cloud_total_seconds": 35.035,
+  "outputs_identical": true
 }

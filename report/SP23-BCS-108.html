@@ -73,9 +73,22 @@ kills the leader with <code>kill -9</code> (TerminateProcess), and polls every s
 
 <h2>4. Cloud vs. Edge</h2>
 <p>Program: <code>cloud_edge/blur_cpu.py</code>, a sequential CPU (NumPy) version of the Part III 5×5 blur, run on a 16 MiB 4096×4096 image. Edge = my own PC.
-Cloud = a free-tier IaaS VM reached over plain SSH with no containers. The input is copied with <code>scp</code> and that copy is timed separately. Both runs produce byte-identical output (md5 checked).</p>
-<table><tr><th></th><th>edge (own PC)</th><th>cloud VM</th></tr><tr><td>machine</td><td>11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz (8 logical cores)</td><td><span class="pending">PENDING</span></td></tr><tr><td>compute time (blur, median of 5)</td><td>0.403 s</td><td><span class="pending">PENDING</span></td></tr><tr><td>upload input (scp, 16 MiB)</td><td>0 (data is local)</td><td><span class="pending">PENDING</span></td></tr><tr><td>ssh run incl. Python start-up</td><td>—</td><td><span class="pending">PENDING</span></td></tr><tr><td>download result (scp)</td><td>0</td><td><span class="pending">PENDING</span></td></tr><tr><td>end-to-end</td><td>2.76 s</td><td><span class="pending">PENDING</span></td></tr></table>
-<p class="pending">PENDING: cloud VM run and the 150–250 word discussion.</p>
+Cloud = a 2-vCPU Linux VM on Azure, provided free through <b>GitHub Codespaces</b> and reached over standard <code>ssh</code>/<code>scp</code>.
+<i>Disclosure:</i> no card-free AWS, Google Cloud or Azure free-tier account could be opened, so I used Codespaces. It runs the environment inside a dev container on that VM, and its SSH traffic is tunnelled through GitHub.
+The script, measurements and data path are otherwise exactly those of a plain IaaS VM. The input is copied with <code>scp</code> and that copy is timed separately, and the time to set up the SSH connection is measured on its own with an empty command. Both runs produce byte-identical output (md5 checked).</p>
+<table><tr><th></th><th>edge (own PC)</th><th>cloud VM</th></tr><tr><td>machine</td><td>11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz (8 logical cores)</td><td>AMD EPYC 7763 64-Core Processor (2 vCPU)</td></tr><tr><td>compute time (blur, median of 5)</td><td>0.424 s</td><td>0.259 s</td></tr><tr><td>SSH connection set-up (empty command)</td><td>—</td><td>6.27 s</td></tr><tr><td>upload input (scp, 16 MiB)</td><td>0 (data is local)</td><td>15.39 s (≈1.84 MB/s excl. set-up)</td></tr><tr><td>ssh run incl. Python start-up</td><td>—</td><td>8.45 s</td></tr><tr><td>download result (scp)</td><td>0</td><td>11.20 s</td></tr><tr><td>end-to-end</td><td>2.91 s</td><td>35.03 s</td></tr></table>
+<h3>Discussion — cloud vs. edge</h3>
+<p>The cloud machine did win on raw compute. Its AMD EPYC core ran the blur in 0.26 s, against 0.42 s on my laptop's
+i5-1135G7 (1.6× faster with only 2 vCPUs), but that saves just 0.17 s. To get it I first had to move the data: uploading
+the 16 MiB image took 15.4 s (about 6 s of that was setting up the SSH connection, the rest ran at only ~1.8 MB/s on my uplink),
+and downloading the result took another 11.2 s. The cloud run therefore took about 35 s end to end, against under 3 s locally, so the network cost
+was roughly 150 times larger than the compute it saved. This is the IaaS trade-off. A rented VM gives elastic, pay-per-use
+hardware that I did not have to buy, but I still had to manage it myself (install NumPy, copy files), and the data has to travel to it.
+The cloud only pays off when the computation per byte is high, as in long simulations or many passes over the same data, or when the data
+already lives in the cloud. I would keep work like this blur on the edge or fog layer, close to where the data is produced:
+it is light, data-heavy and often latency-sensitive (e.g. real-time camera filtering). The edge device can
+then send only small results or summaries upward, which also keeps raw data private and keeps working when the network is slow or down.</p>
+
 
 <h2>5. MapReduce Scaling</h2>
 <p><code>mapreduce/run_spark.py</code> runs the job on a Spark standalone cluster (Option B): one master and K worker processes on one machine, each worker with 1 core and its own executor.

@@ -307,7 +307,8 @@ ce_rows = [
      (c["cpu"] + f" ({c['cores']} vCPU)") if c else PENDING],
     ["compute time (blur, median of 5)", f2(e and e["compute_seconds"], 3) + " s" if e else PENDING,
      f2(c["compute_seconds"], 3) + " s" if c else PENDING],
-    ["upload input (scp, 16 MiB)", "0 (data is local)", f2(t["upload_seconds"], 2) + f" s ({t['upload_MBps']} MB/s)" if t else PENDING],
+    ["SSH connection set-up (empty command)", "—", f2(t["connect_seconds"], 2) + " s" if t else PENDING],
+    ["upload input (scp, 16 MiB)", "0 (data is local)", f2(t["upload_seconds"], 2) + f" s (≈{t['upload_MBps_excl_connect']} MB/s excl. set-up)" if t else PENDING],
     ["ssh run incl. Python start-up", "—", f2(c["ssh_run_wall_seconds"], 2) + " s" if c else PENDING],
     ["download result (scp)", "0", f2(t["download_seconds"], 2) + " s" if t else PENDING],
     ["end-to-end", f2(e and e["wall_seconds"], 2) + " s" if e else PENDING,
@@ -327,7 +328,9 @@ for name, txt in (("CAP", CAP), ("GPU vs MapReduce", GPU_MR)):
     assert 150 <= n <= 250, f"{name} discussion has {n} words"
     print(f"{name}: {n} words")
 if ce_disc:
-    print(f"cloud/edge: {words(ce_disc)} words")
+    n = words(re.sub(r"<h3>.*?</h3>", "", ce_disc, flags=re.S))
+    assert 150 <= n <= 250, f"cloud/edge discussion has {n} words"
+    print(f"cloud/edge: {n} words")
 
 html = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>{ROLL} — PDC Assignment 3 &amp; 4</title>
 <style>
@@ -398,7 +401,9 @@ kills the leader with <code>kill -9</code> (TerminateProcess), and polls every s
 
 <h2>4. Cloud vs. Edge</h2>
 <p>Program: <code>cloud_edge/blur_cpu.py</code>, a sequential CPU (NumPy) version of the Part III 5×5 blur, run on a 16 MiB 4096×4096 image. Edge = my own PC.
-Cloud = a free-tier IaaS VM reached over plain SSH with no containers. The input is copied with <code>scp</code> and that copy is timed separately. Both runs produce byte-identical output (md5 checked).</p>
+Cloud = a 2-vCPU Linux VM on Azure, provided free through <b>GitHub Codespaces</b> and reached over standard <code>ssh</code>/<code>scp</code>.
+<i>Disclosure:</i> no card-free AWS, Google Cloud or Azure free-tier account could be opened, so I used Codespaces. It runs the environment inside a dev container on that VM, and its SSH traffic is tunnelled through GitHub.
+The script, measurements and data path are otherwise exactly those of a plain IaaS VM. The input is copied with <code>scp</code> and that copy is timed separately, and the time to set up the SSH connection is measured on its own with an empty command. Both runs produce byte-identical output (md5 checked).</p>
 {tbl(["", "edge (own PC)", "cloud VM"], ce_rows)}
 {ce_disc or '<p class="pending">PENDING: cloud VM run and the 150–250 word discussion.</p>'}
 
